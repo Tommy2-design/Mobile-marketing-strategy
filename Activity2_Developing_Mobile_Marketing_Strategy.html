@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pre-class · Developing a Mobile Marketing Strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#221A2E; --ink-soft:#5A5168; --ink-faint:#8B8398;
+  --surface:#FBFAFF; --card:#FFFFFF;
+  --violet:#6C3FE0; --violet-deep:#4B27A6; --violet-tint:#F1ECFE;
+  --teal:#08B89D; --teal-tint:#E2F7F3;
+  --coral:#FF6A5A; --coral-tint:#FFEDEA;
+  --amber:#E8920C; --amber-tint:#FCF0DC;
+  --red:#E5484D;
+  --line:#ECE7F4; --shadow:0 6px 24px rgba(54,30,110,.08); --shadow-lg:0 14px 40px rgba(54,30,110,.14);
+  --r:18px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0; background:var(--surface); color:var(--ink);
+  font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif; line-height:1.62; -webkit-font-smoothing:antialiased;}
+.wrap{max-width:880px; margin:0 auto; padding:0 22px 90px;}
+h1,h2,h3,.disp{font-family:"Space Grotesk","Inter",sans-serif; letter-spacing:-.01em;}
+a{color:var(--violet-deep);}
+.eyebrow{font-family:"Space Grotesk",sans-serif; text-transform:uppercase; letter-spacing:.18em; font-size:.72rem; font-weight:600; color:var(--violet);}
+
+.hero{background:linear-gradient(150deg,#1E2A4F 0%,#2E5A8E 48%,#08B89D 120%); color:#fff; border-radius:0 0 30px 30px; padding:40px 22px 46px; position:relative; overflow:hidden;}
+.hero .inner{max-width:880px; margin:0 auto; position:relative; z-index:2;}
+.hero .eyebrow{color:#BDEFE6;}
+.hero h1{font-size:2.25rem; line-height:1.12; margin:.5rem 0 .6rem; font-weight:700;}
+.hero p.lead{color:#DCF4EF; font-size:1.05rem; max-width:60ch; margin:0;}
+.badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;}
+.badge{background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); color:#fff; padding:6px 13px; border-radius:999px; font-size:.8rem; font-weight:500; backdrop-filter:blur(4px);}
+.phone-glow{position:absolute; right:-70px; top:-60px; width:260px; height:260px; border-radius:50%; background:radial-gradient(circle,rgba(108,63,224,.5),transparent 65%); filter:blur(8px); z-index:1;}
+.phone-glow.two{right:120px; top:150px; width:180px; height:180px; background:radial-gradient(circle,rgba(255,176,32,.35),transparent 65%);}
+
+.outcomes{background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.20); border-radius:16px; padding:16px 18px; margin-top:22px;}
+.outcomes b{display:block; font-family:"Space Grotesk",sans-serif; font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; color:#BDEFE6; margin-bottom:8px;}
+.outcomes ul{margin:0; padding-left:18px; color:#EAFBF7; font-size:.94rem;}
+.outcomes li{margin:3px 0;}
+
+section{margin-top:46px;}
+.sec-head{display:flex; align-items:center; gap:12px; margin-bottom:6px;}
+.sec-num{font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:.95rem; color:#fff; background:var(--violet); width:34px; height:34px; border-radius:11px; display:grid; place-items:center; flex:0 0 auto;}
+h2{font-size:1.5rem; margin:.1rem 0;}
+.sec-intro{color:var(--ink-soft); font-size:1.02rem; margin:.3rem 0 0;}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:22px 24px;}
+.note{background:var(--violet-tint); border:1px solid #E4D8FB; border-radius:14px; padding:14px 16px; font-size:.95rem; color:#3C2C66;}
+.note .lbl{font-family:"Space Grotesk",sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.1em; font-size:.7rem; color:var(--violet); display:block; margin-bottom:4px;}
+.quote{font-size:1.02rem; line-height:1.55; color:var(--ink); border-left:4px solid var(--teal); padding:4px 0 4px 18px; margin:0;}
+.quote cite{display:block; font-style:normal; font-size:.85rem; color:var(--ink-faint); margin-top:8px;}
+
+/* vs compare */
+.vs{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px;}
+.vs-card{border-radius:var(--r); padding:20px; box-shadow:var(--shadow);}
+.vs-card h3{margin:0 0 4px; font-size:1.08rem;}
+.vs-card .sub{font-size:.74rem; text-transform:uppercase; letter-spacing:.08em; font-family:"Space Grotesk",sans-serif; opacity:.7;}
+.vs-card ul{margin:10px 0 0; padding-left:18px; font-size:.9rem;}
+.vs-card li{margin:5px 0;}
+.vs-mk{background:var(--violet-tint); border:1px solid #E4D8FB; color:#33245F;}
+.vs-ad{background:var(--surface); border:1px solid var(--line); color:var(--ink-soft);}
+
+/* levels chips */
+.chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;}
+.chip{background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:13px 16px; flex:1 1 200px;}
+.chip b{font-family:"Space Grotesk",sans-serif; color:var(--violet-deep); display:block; font-size:.95rem;}
+.chip span{font-size:.85rem; color:var(--ink-soft);}
+
+/* steps */
+.steps{margin-top:18px; counter-reset:none;}
+.step{display:flex; gap:14px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:16px 18px; margin-bottom:12px; transition:transform .16s ease, box-shadow .16s ease;}
+.step:hover{transform:translateY(-2px); box-shadow:var(--shadow-lg);}
+.step .n{flex:0 0 auto; width:38px; height:38px; border-radius:11px; background:var(--violet); color:#fff; font-family:"Space Grotesk",sans-serif; font-weight:700; display:grid; place-items:center; font-size:1.05rem;}
+.step.future .n{background:var(--ink-faint);}
+.step h3{margin:0 0 2px; font-size:1.04rem;}
+.step p{margin:0; font-size:.9rem; color:var(--ink-soft);}
+.step .wk{font-family:"Space Grotesk",sans-serif; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); font-weight:600;}
+
+/* SMART row */
+.smart{display:grid; grid-template-columns:1fr; gap:10px; margin-top:16px;}
+.smart-row{display:flex; gap:14px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:13px 16px;}
+.smart-row .letter{font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:1.3rem; color:#fff; width:40px; height:40px; border-radius:11px; display:grid; place-items:center; flex:0 0 auto;}
+.smart-row b{font-family:"Space Grotesk",sans-serif;}
+.smart-row span{font-size:.88rem; color:var(--ink-soft);}
+.sm1{background:var(--violet);} .sm2{background:var(--teal);} .sm3{background:var(--amber);} .sm4{background:var(--coral);} .sm5{background:var(--violet-deep);}
+
+/* case study */
+.case{background:linear-gradient(150deg,#1E2A4F,#2E5A8E); color:#fff; border-radius:var(--r); padding:22px 24px; margin-top:18px;}
+.case .tag{font-family:"Space Grotesk",sans-serif; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:#BDEFE6;}
+.case h3{margin:.3rem 0 .5rem; font-size:1.2rem;}
+.case p{color:#DCF4EF; font-size:.93rem; margin:.5rem 0 0;}
+.case .stat-row{display:flex; flex-wrap:wrap; gap:18px; margin-top:16px;}
+.case .stat b{font-family:"Space Grotesk",sans-serif; font-size:1.5rem; display:block; line-height:1;}
+.case .stat span{font-size:.78rem; color:#BDEFE6;}
+
+/* targeting cards */
+.mini-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-top:16px;}
+.mini{background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:16px;}
+.mini .ic{font-size:1.4rem;}
+.mini b{font-family:"Space Grotesk",sans-serif; display:block; margin:6px 0 3px; font-size:.98rem;}
+.mini span{font-size:.84rem; color:var(--ink-soft);}
+
+/* INTERACTIVE (shared) */
+.activity{background:var(--card); border:2px solid var(--violet-tint); border-radius:var(--r); box-shadow:var(--shadow); padding:22px 22px 24px; margin-top:18px;}
+.activity .a-top{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:4px;}
+.activity .a-title{font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:1.12rem; display:flex; align-items:center; gap:10px;}
+.a-icon{width:30px; height:30px; border-radius:9px; background:var(--violet); color:#fff; display:grid; place-items:center; font-size:.95rem;}
+.a-instr{color:var(--ink-soft); font-size:.92rem; margin:.2rem 0 14px;}
+.score-pill{font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:.85rem; background:var(--violet-tint); color:var(--violet-deep); padding:6px 13px; border-radius:999px; white-space:nowrap;}
+.btn{font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:.85rem; border:none; cursor:pointer; padding:9px 16px; border-radius:11px; background:var(--violet); color:#fff; transition:filter .15s ease, transform .1s ease;}
+.btn:hover{filter:brightness(1.06);} .btn:active{transform:scale(.97);}
+.btn.ghost{background:var(--violet-tint); color:var(--violet-deep);}
+.toolbar{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; align-items:center;}
+.done-msg{font-size:.9rem; font-weight:600; color:var(--teal); font-family:"Space Grotesk",sans-serif;}
+
+.match-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+.match-col h4{font-family:"Space Grotesk",sans-serif; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); margin:0 0 9px;}
+.opt{display:block; width:100%; text-align:left; border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:12px; padding:11px 13px; margin-bottom:9px; cursor:pointer; font-size:.9rem; font-family:inherit; line-height:1.4; transition:all .14s ease;}
+.opt:hover:not(:disabled){border-color:var(--violet); background:#fff;}
+.opt:focus-visible{outline:3px solid #C9B8FF; outline-offset:2px;}
+.opt.sel{border-color:var(--violet); background:var(--violet-tint); box-shadow:0 0 0 3px rgba(108,63,224,.12);}
+.opt.matched{border-color:var(--teal); background:var(--teal-tint); color:#066b59; cursor:default;}
+.opt.matched::after{content:" ✓"; color:var(--teal); font-weight:700;}
+.opt.wrong{border-color:var(--red); background:var(--coral-tint); animation:shake .35s;}
+.opt:disabled{cursor:default;}
+.opt .pin{display:inline-block; font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:.72rem; color:#fff; background:var(--violet); border-radius:6px; padding:1px 7px; margin-right:7px; vertical-align:1px;}
+.opt.matched .pin{background:var(--teal);}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* ordering */
+.order-item{display:flex; align-items:center; gap:12px; border:1.5px solid var(--line); border-radius:12px; padding:11px 13px; margin-bottom:9px; background:var(--surface); font-size:.9rem;}
+.order-item .pos{font-family:"Space Grotesk",sans-serif; font-weight:700; color:var(--violet); width:22px; text-align:center;}
+.order-item .lbl{flex:1;}
+.order-item .ctrl{display:flex; gap:6px;}
+.move{width:32px; height:32px; border-radius:9px; border:1.5px solid var(--line); background:#fff; cursor:pointer; font-weight:700; color:var(--ink-soft); font-size:1rem; line-height:1; transition:all .13s ease;}
+.move:hover:not(:disabled){border-color:var(--violet); color:var(--violet);}
+.move:focus-visible{outline:3px solid #C9B8FF; outline-offset:2px;}
+.move:disabled{opacity:.3; cursor:default;}
+.order-item.correct{border-color:var(--teal); background:var(--teal-tint);}
+.order-item.incorrect{border-color:var(--red); background:var(--coral-tint);}
+.order-item.correct .pos{color:var(--teal);}
+
+/* mcq */
+.mcq{border-bottom:1px solid var(--line); padding:16px 0;}
+.mcq:last-child{border-bottom:none;}
+.mcq .q{font-weight:600; margin:0 0 11px; font-size:.97rem;}
+.mcq .q .qn{color:var(--violet); font-family:"Space Grotesk",sans-serif; margin-right:6px;}
+.choice{display:block; width:100%; text-align:left; border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:11px; padding:10px 13px; margin-bottom:8px; cursor:pointer; font-size:.9rem; font-family:inherit; transition:all .13s ease;}
+.choice:hover:not(:disabled){border-color:var(--violet);}
+.choice:focus-visible{outline:3px solid #C9B8FF; outline-offset:2px;}
+.choice.correct{border-color:var(--teal); background:var(--teal-tint); color:#066b59; font-weight:600;}
+.choice.incorrect{border-color:var(--red); background:var(--coral-tint); color:var(--red);}
+.choice:disabled{cursor:default;}
+.explain{font-size:.86rem; color:var(--ink-soft); background:var(--violet-tint); border-radius:10px; padding:10px 13px; margin-top:4px; display:none;}
+.explain.show{display:block;}
+.explain b{color:var(--violet-deep);}
+
+.refs{font-size:.82rem; color:var(--ink-soft);}
+.refs h3{font-size:.95rem; color:var(--ink);}
+.refs ul{padding-left:18px; margin:8px 0 0;}
+.refs li{margin:5px 0;}
+.bring{background:linear-gradient(150deg,#1E2A4F,#2E5A8E); color:#fff; border-radius:var(--r); padding:22px 24px; margin-top:30px;}
+.bring b{font-family:"Space Grotesk",sans-serif; font-size:1.1rem; display:block; margin-bottom:6px;}
+.bring p{margin:0; color:#DCF4EF; font-size:.95rem;}
+
+@media (max-width:680px){
+  .hero h1{font-size:1.8rem;}
+  .vs,.match-grid,.mini-grid{grid-template-columns:1fr;}
+  .wrap{padding:0 16px 70px;}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important; scroll-behavior:auto !important;}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="phone-glow"></div>
+  <div class="phone-glow two"></div>
+  <div class="inner">
+    <div class="eyebrow">MKTG1419 · Week 9 · Pre-class Activity 2</div>
+    <h1>Developing a Mobile Marketing Strategy</h1>
+    <p class="lead">Get ready for the tutorial by walking through how a mobile marketing strategy is built — from situational analysis to setting SMART objectives and mapping the customer journey. Quizzes at the end are self-marked.</p>
+    <div class="badges">
+      <span class="badge">⏱ ~25 min read</span>
+      <span class="badge">🧩 4 interactive activities</span>
+      <span class="badge">🌏 Real case study</span>
+    </div>
+    <div class="outcomes">
+      <b>By the end you should be able to</b>
+      <ul>
+        <li>Distinguish mobile marketing from mobile advertising</li>
+        <li>List the steps of building a mobile marketing strategy</li>
+        <li>Turn a vague goal into a SMART objective</li>
+        <li>Explain micro-moments and the mobile customer journey</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- SECTION 0: WHAT IS A MMS -->
+  <section>
+    <div class="sec-head"><div class="sec-num">0</div><h2>What is a mobile marketing strategy?</h2></div>
+    <p class="sec-intro">A mobile marketing strategy (MMS) only works when it's woven into a wider multi-channel plan — mobile rarely stands alone.</p>
+    <div class="card" style="margin-top:16px;">
+      <p style="margin:0; color:var(--ink-soft);">A good MMS should deliver <b style="color:var(--ink)">hyper-targeted messages</b>, enable <b style="color:var(--ink)">two-way communication and engagement</b>, and offer <b style="color:var(--ink)">interactive features</b>. It operates at three levels:</p>
+      <div class="chips">
+        <div class="chip"><b>1 · Direct mobile marketing</b><span>Reaching customers directly on the device (push, in-app, SMS).</span></div>
+        <div class="chip"><b>2 · Enable other channels</b><span>Mobile supports TV, web, in-store — e.g. scan-to-buy.</span></div>
+        <div class="chip"><b>3 · Enable products &amp; services</b><span>Mobile becomes part of the offer itself (apps, wallets).</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: MARKETING VS ADVERTISING -->
+  <section>
+    <div class="sec-head"><div class="sec-num">1</div><h2>Mobile marketing ≠ mobile advertising</h2></div>
+    <p class="sec-intro">A common mix-up. One is the whole game; the other is a single move.</p>
+    <div class="vs">
+      <div class="vs-card vs-mk">
+        <span class="sub">The whole game</span>
+        <h3>Mobile marketing</h3>
+        <ul>
+          <li>Broad — covers all <b>4 Ps</b> of the mix</li>
+          <li>Interacts with customers across <b>many touchpoints</b></li>
+          <li>Builds relationships, not just clicks</li>
+        </ul>
+      </div>
+      <div class="vs-card vs-ad">
+        <span class="sub">One move</span>
+        <h3>Mobile advertising</h3>
+        <ul>
+          <li>A purely <b>promotional</b> tactic</li>
+          <li>Just one slice of a multi-channel plan</li>
+          <li>Sits <em>inside</em> mobile marketing</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: THE PROCESS -->
+  <section>
+    <div class="sec-head"><div class="sec-num">2</div><h2>Building the strategy, step by step</h2></div>
+    <p class="sec-intro">Six stages. This week's tutorial focuses on stages 1–3; stages 4–6 come in Weeks 10 and 11.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><h3>Situational analysis</h3><p>Audit where you stand using the <b>4 Ps</b> and a <b>SWOT</b> analysis (that's Activity 1!).</p></div></div>
+      <div class="step"><div class="n">2</div><div><h3>Business goals &amp; SMART objectives</h3><p>Set primary and secondary objectives, then make each one Specific, Measurable, Achievable, Relevant and Time-bound.</p></div></div>
+      <div class="step"><div class="n">3</div><div><h3>Target audience &amp; customer journey</h3><p>Understand how mobile changes behaviour and map the user's journey from awareness to advocacy.</p></div></div>
+      <div class="step future"><div class="n">4</div><div><span class="wk">Week 10</span><h3>Tools, channels &amp; tactics</h3><p>Choose the right mix of channels and creative tactics to hit the objectives.</p></div></div>
+      <div class="step future"><div class="n">5</div><div><span class="wk">Week 11</span><h3>Timeline &amp; budget</h3><p>Schedule the campaign and allocate spend.</p></div></div>
+      <div class="step future"><div class="n">6</div><div><span class="wk">Week 11</span><h3>Analytics &amp; measurement</h3><p>Track KPIs — CTR, CPA, engagement rate, app downloads — and optimise.</p></div></div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: SMART OBJECTIVES -->
+  <section>
+    <div class="sec-head"><div class="sec-num">3</div><h2>From vague goals to SMART objectives</h2></div>
+    <p class="sec-intro">Rowles (2014): set a clear <b>primary</b> objective (e.g. online sales), understand <b>secondary</b> ones (e.g. audience &amp; engagement), and define a <b>KPI</b> for each. To be useful, every objective should be SMART.</p>
+    <div class="smart">
+      <div class="smart-row"><span class="letter sm1">S</span><div><b>Specific</b><br><span>Names exactly what will change and for whom.</span></div></div>
+      <div class="smart-row"><span class="letter sm2">M</span><div><b>Measurable</b><br><span>Has a number you can track (%, count, revenue).</span></div></div>
+      <div class="smart-row"><span class="letter sm3">A</span><div><b>Achievable</b><br><span>Realistic given resources and the market.</span></div></div>
+      <div class="smart-row"><span class="letter sm4">R</span><div><b>Relevant</b><br><span>Ties back to the wider business goal.</span></div></div>
+      <div class="smart-row"><span class="letter sm5">T</span><div><b>Time-bound</b><br><span>Has a deadline or campaign window.</span></div></div>
+    </div>
+
+    <div class="case">
+      <span class="tag">Case study · Tesco Homeplus, Korea</span>
+      <h3>The virtual subway store</h3>
+      <p>Homeplus wanted to grow customers <em>without</em> building more stores. It put life-size photos of supermarket shelves on subway platform walls. Commuters scanned product <b>QR codes</b> with their phones, paid in the app, and groceries were delivered home the same day.</p>
+      <p>A textbook SMART objective from that campaign: <em>"Increase new online registrations by 70% among Seoul subway commuters via QR scans, within a 3-month window (Nov 2010–Jan 2011)."</em></p>
+      <div class="stat-row">
+        <div class="stat"><b>+70%</b><span>online sign-ups</span></div>
+        <div class="stat"><b>+100%</b><span>online sales</span></div>
+        <div class="stat"><b>#1</b><span>online grocery — no new stores</span></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px;"><span class="lbl">Try it</span> A Vietnamese version might read: <em>"Drive 50,000 first-time app orders from District 7 users via geo-fenced lunch-hour push offers, within an 8-week campaign."</em> Notice every SMART element is present.</p>
+  </section>
+
+  <!-- SECTION 4: TARGETING & JOURNEY -->
+  <section>
+    <div class="sec-head"><div class="sec-num">4</div><h2>Targeting &amp; the mobile customer journey</h2></div>
+    <p class="sec-intro">Mobile created brand-new buyer behaviours. Google calls these <b>micro-moments</b> (Gevelber, 2017) — intent-rich moments when people reach for a phone.</p>
+
+    <div class="mini-grid">
+      <div class="mini"><span class="ic">🧠</span><b>Well-advised</b><span>Researches before deciding — "help me choose well."</span></div>
+      <div class="mini"><span class="ic">📍</span><b>Right-here</b><span>Acts based on location — "what's near me now?"</span></div>
+      <div class="mini"><span class="ic">⚡</span><b>Right-now</b><span>Wants it immediately — "I need this instantly."</span></div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <p style="margin:0 0 6px;"><b>Be consumer-centric</b> (Hardimon, 2018). The strongest mobile marketers do three things:</p>
+      <p style="margin:0; color:var(--ink-soft); font-size:.94rem;">⚡ <b>Help me faster</b> — remove friction · 🎯 <b>Know me better</b> — personalise · ✨ <b>Wow me everywhere</b> — delight across touchpoints.</p>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <p style="margin:0 0 6px;"><b>Map the journey</b> (stages based on Lemon &amp; Verhoef, 2016). No two journeys look identical, but they share stages:</p>
+      <p style="margin:0; color:var(--ink-soft); font-size:.94rem;">Awareness → Consideration → Purchase → Delivery / post-purchase → <b style="color:var(--ink)">Loyalty &amp; advocacy</b></p>
+      <p style="margin:12px 0 0; font-size:.9rem;">For each stage, a mobile journey map captures: <b>persona</b>, <b>actions</b>, <b>channels/touchpoints</b>, <b>feelings &amp; pain points</b>, and the <b>mobile offer</b> (onboarding steps, gamification, quizzes, app stories).</p>
+    </div>
+  </section>
+
+  <!-- ACTIVITY A: MATCH STRATEGY CONCEPTS -->
+  <section>
+    <div class="activity">
+      <div class="a-top">
+        <div class="a-title"><span class="a-icon">🧩</span> Activity A · Match the concept</div>
+        <div class="score-pill" id="scoreA">0 / 7 matched</div>
+      </div>
+      <p class="a-instr">Tap a term on the left, then tap its description on the right. Correct pairs lock in green.</p>
+      <div class="match-grid">
+        <div class="match-col"><h4>Term</h4><div id="A-terms"></div></div>
+        <div class="match-col"><h4>Description</h4><div id="A-defs"></div></div>
+      </div>
+      <div class="toolbar"><button class="btn ghost" onclick="MM.reset('A')">↺ Reset</button><span class="done-msg" id="doneA"></span></div>
+    </div>
+  </section>
+
+  <!-- ACTIVITY B: SMART MATCHER -->
+  <section>
+    <div class="activity">
+      <div class="a-top">
+        <div class="a-title"><span class="a-icon">🎯</span> Activity B · Pair the SMART letters</div>
+        <div class="score-pill" id="scoreM">0 / 5 matched</div>
+      </div>
+      <p class="a-instr">Match each letter of SMART to what it really means. Tap a letter, then tap its meaning.</p>
+      <div class="match-grid">
+        <div class="match-col"><h4>Letter</h4><div id="M-terms"></div></div>
+        <div class="match-col"><h4>Meaning</h4><div id="M-defs"></div></div>
+      </div>
+      <div class="toolbar"><button class="btn ghost" onclick="MM.reset('M')">↺ Reset</button><span class="done-msg" id="doneM"></span></div>
+    </div>
+  </section>
+
+  <!-- ACTIVITY C: ORDER THE STEPS -->
+  <section>
+    <div class="activity">
+      <div class="a-top">
+        <div class="a-title"><span class="a-icon">📶</span> Activity C · Order the strategy steps</div>
+        <div class="score-pill" id="scoreO">Not checked</div>
+      </div>
+      <p class="a-instr">Use the arrows to put the six strategy stages in the right order, then check your answer.</p>
+      <div id="O-list"></div>
+      <div class="toolbar">
+        <button class="btn" onclick="MM.checkOrder()">Check order</button>
+        <button class="btn ghost" onclick="MM.resetOrder()">↺ Shuffle</button>
+        <span class="done-msg" id="doneO"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITY D: MCQ -->
+  <section>
+    <div class="activity">
+      <div class="a-top">
+        <div class="a-title"><span class="a-icon">✅</span> Activity D · Quick checks</div>
+        <div class="score-pill" id="scoreC">0 / 4 answered</div>
+      </div>
+      <p class="a-instr">Pick the best answer for instant feedback.</p>
+      <div id="C-mcq"></div>
+    </div>
+  </section>
+
+  <!-- BRING TO CLASS -->
+  <div class="bring">
+    <b>Bring to class 💬</b>
+    <p>Write one SMART objective for a Vietnamese app of your choice. Then sketch its customer journey in five stages (awareness → advocacy), noting one mobile touchpoint per stage. We'll build on these in the tutorial activity.</p>
+  </div>
+
+  <!-- REFERENCES -->
+  <section class="refs">
+    <h3>Key references</h3>
+    <ul>
+      <li>Gevelber, L. (2017). Micro-moments and new mobile consumer behaviour. <em>Think with Google.</em></li>
+      <li>Hardimon (2018). Consumer-centric mobile marketing approaches.</li>
+      <li>Lemon, K. &amp; Verhoef, P. (2016). Understanding customer experience throughout the customer journey. <em>Journal of Marketing.</em></li>
+      <li>Rowles, D. (2014). <em>Mobile Marketing.</em></li>
+    </ul>
+    <p style="margin-top:12px;">Read beyond these bullets — review the full reference list in your Week 9 tutorial notes.</p>
+  </section>
+
+</div>
+
+<script>
+const MM = (function(){
+  const matchSets = {
+    A: [
+      {t:"Situational analysis", d:"Step 1 — auditing where you stand using the 4 Ps and SWOT"},
+      {t:"SMART objective", d:"A goal that is Specific, Measurable, Achievable, Relevant and Time-bound"},
+      {t:"Mobile advertising", d:"A purely promotional tactic — just one slice of mobile marketing"},
+      {t:"Micro-moments", d:"Mobile-born intent points where people want to know, go, do or buy right now"},
+      {t:"KPI", d:"A measure such as CTR, CPA or app downloads used to track an objective"},
+      {t:"Customer journey map", d:"A stage-by-stage view of a user's actions, touchpoints and feelings"},
+      {t:"Primary objective", d:"The main business result the whole strategy is built around"}
+    ],
+    M: [
+      {t:"S — Specific", d:"Names exactly what will change and for whom"},
+      {t:"M — Measurable", d:"Has a number you can actually track"},
+      {t:"A — Achievable", d:"Realistic given your resources and market"},
+      {t:"R — Relevant", d:"Ties back to the wider business goal"},
+      {t:"T — Time-bound", d:"Has a clear deadline or campaign window"}
+    ]
+  };
+
+  const orderSteps = [
+    {n:1, t:"Situational analysis (4 Ps + SWOT)"},
+    {n:2, t:"Define business goals &amp; SMART objectives"},
+    {n:3, t:"Target audience &amp; customer journey"},
+    {n:4, t:"Select tools, channels &amp; tactics"},
+    {n:5, t:"Timeline &amp; budget"},
+    {n:6, t:"Analytics &amp; measurement"}
+  ];
+
+  const mcq = [
+    {q:"Which statement is true?",
+     opts:["Mobile advertising is broader than mobile marketing","Mobile marketing is broader and covers all 4 Ps; advertising is one promotional tactic","They mean exactly the same thing","Mobile marketing only means push notifications"], correct:1,
+     exp:"<b>Mobile marketing is broader.</b> It spans all 4 Ps and many touchpoints; advertising is just one promotional tactic inside it."},
+    {q:"Per Rowles (2014), which is an example of a <em>secondary</em> objective?",
+     opts:["Increasing direct online sales","Building audience and engagement","Total quarterly revenue","Reducing the price of goods"], correct:1,
+     exp:"<b>Building audience &amp; engagement</b> is secondary — it supports the primary objective (e.g. online sales) rather than being the end goal."},
+    {q:"Tesco Homeplus in Korea became the #1 online grocery retailer while…",
+     opts:["Opening dozens of new stores","Not opening any new physical stores","Lowering all prices to zero","Closing its mobile app"], correct:1,
+     exp:"<b>Without new stores.</b> The virtual subway-store + QR campaign grew sales and sign-ups using mobile, not new locations."},
+    {q:"The \"right-now consumer\" who wants something instantly is part of which framework?",
+     opts:["The 4 Ps","SWOT analysis","Google's micro-moments","Porter's Five Forces"], correct:2,
+     exp:"<b>Micro-moments</b> (Gevelber, 2017) — the well-advised, right-here and right-now behaviours created by mobile."}
+  ];
+
+  const state = {A:{sel:null,matched:0}, M:{sel:null,matched:0}};
+  function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+  /* matcher (generic) */
+  function buildMatch(key){
+    const set=matchSets[key];
+    const tw=document.getElementById(key+"-terms"), dw=document.getElementById(key+"-defs");
+    tw.innerHTML=""; dw.innerHTML=""; state[key]={sel:null,matched:0};
+    set.forEach((p,i)=>{
+      const b=document.createElement("button"); b.className="opt"; b.type="button"; b.dataset.id=i;
+      b.innerHTML='<span class="pin">'+(i+1)+'</span>'+p.t; b.onclick=()=>selTerm(key,b,i); tw.appendChild(b);
+    });
+    shuffle(set.map((p,i)=>i)).forEach(i=>{
+      const b=document.createElement("button"); b.className="opt"; b.type="button"; b.dataset.id=i;
+      b.textContent=set[i].d; b.onclick=()=>selDef(key,b,i); dw.appendChild(b);
+    });
+    updateMatch(key);
+  }
+  function selTerm(key,btn,i){
+    if(btn.classList.contains("matched"))return;
+    document.querySelectorAll('#'+key+'-terms .opt').forEach(o=>o.classList.remove('sel'));
+    if(state[key].sel===i){state[key].sel=null;return;}
+    state[key].sel=i; btn.classList.add('sel');
+  }
+  function selDef(key,btn,i){
+    if(btn.classList.contains("matched"))return;
+    const sel=state[key].sel;
+    if(sel===null){flash(btn);return;}
+    const tb=document.querySelector('#'+key+'-terms .opt[data-id="'+sel+'"]');
+    if(sel===i){
+      tb.classList.remove('sel'); tb.classList.add('matched'); tb.disabled=true;
+      btn.classList.add('matched'); btn.disabled=true; state[key].sel=null; state[key].matched++; updateMatch(key);
+    } else {
+      btn.classList.add('wrong'); tb.classList.add('wrong');
+      setTimeout(()=>{btn.classList.remove('wrong');tb.classList.remove('wrong','sel');},380); state[key].sel=null;
+    }
+  }
+  function flash(b){b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),380);}
+  function updateMatch(key){
+    const total=matchSets[key].length;
+    document.getElementById('score'+key).textContent=state[key].matched+' / '+total+' matched';
+    document.getElementById('done'+key).textContent = state[key].matched===total ? '🎉 All matched!' : '';
+  }
+
+  /* ordering */
+  let orderState = shuffle(orderSteps);
+  function buildOrder(){
+    const wrap=document.getElementById("O-list"); wrap.innerHTML="";
+    orderState.forEach((s,idx)=>{
+      const row=document.createElement("div"); row.className="order-item";
+      const pos=document.createElement("span"); pos.className="pos"; pos.textContent=idx+1;
+      const lbl=document.createElement("span"); lbl.className="lbl"; lbl.innerHTML=s.t;
+      const ctrl=document.createElement("span"); ctrl.className="ctrl";
+      const up=document.createElement("button"); up.className="move"; up.type="button"; up.innerHTML="▲"; up.setAttribute("aria-label","Move up");
+      up.disabled = idx===0; up.onclick=()=>moveItem(idx,-1);
+      const dn=document.createElement("button"); dn.className="move"; dn.type="button"; dn.innerHTML="▼"; dn.setAttribute("aria-label","Move down");
+      dn.disabled = idx===orderState.length-1; dn.onclick=()=>moveItem(idx,1);
+      ctrl.appendChild(up); ctrl.appendChild(dn);
+      row.appendChild(pos); row.appendChild(lbl); row.appendChild(ctrl);
+      wrap.appendChild(row);
+    });
+    document.getElementById("scoreO").textContent="Not checked";
+    document.getElementById("doneO").textContent="";
+  }
+  function moveItem(idx,dir){
+    const ni=idx+dir; if(ni<0||ni>=orderState.length)return;
+    [orderState[idx],orderState[ni]]=[orderState[ni],orderState[idx]];
+    buildOrder();
+  }
+  function checkOrder(){
+    const rows=document.querySelectorAll("#O-list .order-item");
+    let correct=0;
+    orderState.forEach((s,idx)=>{
+      const row=rows[idx]; row.classList.remove("correct","incorrect");
+      if(s.n===idx+1){row.classList.add("correct"); correct++;}
+      else{row.classList.add("incorrect");}
+    });
+    document.getElementById("scoreO").textContent=correct+' / 6 in place';
+    document.getElementById("doneO").textContent = correct===6 ? '🎉 Perfect order!' : 'Keep adjusting the red rows.';
+  }
+  function resetOrder(){orderState=shuffle(orderSteps); buildOrder();}
+
+  /* mcq */
+  let mcqDone=0; const answered=new Set();
+  function buildMCQ(){
+    const wrap=document.getElementById("C-mcq"); wrap.innerHTML=""; mcqDone=0; answered.clear();
+    mcq.forEach((m,qi)=>{
+      const box=document.createElement("div"); box.className="mcq";
+      const q=document.createElement("p"); q.className="q"; q.innerHTML='<span class="qn">Q'+(qi+1)+'.</span>'+m.q; box.appendChild(q);
+      m.opts.forEach((opt,oi)=>{
+        const c=document.createElement("button"); c.className="choice"; c.type="button"; c.innerHTML=opt;
+        c.onclick=()=>answerMCQ(box,c,m,oi,qi); box.appendChild(c);
+      });
+      const ex=document.createElement("div"); ex.className="explain"; ex.innerHTML=m.exp; box.appendChild(ex);
+      wrap.appendChild(box);
+    });
+    updateMCQ();
+  }
+  function answerMCQ(box,btn,m,oi,qi){
+    if(oi===m.correct){
+      btn.classList.add("correct"); box.querySelectorAll(".choice").forEach(c=>c.disabled=true);
+      box.querySelector(".explain").classList.add("show");
+      if(!answered.has(qi)){answered.add(qi); mcqDone++; updateMCQ();}
+    } else { btn.classList.add("incorrect"); btn.disabled=true; }
+  }
+  function updateMCQ(){document.getElementById("scoreC").textContent=mcqDone+' / '+mcq.length+' answered';}
+
+  document.addEventListener("DOMContentLoaded",()=>{buildMatch("A"); buildMatch("M"); buildOrder(); buildMCQ();});
+  return {reset:buildMatch, checkOrder, resetOrder};
+})();
+</script>
+</body>
+</html>
